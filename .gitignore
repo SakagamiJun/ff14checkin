@@ -20,5 +20,7 @@ go.work
 # Project specific
 config.json
 ff14checkin
+bin/
+dist/
 
 .DS_Store

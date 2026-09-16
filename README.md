@@ -24,12 +24,24 @@
 1.  已安装 **Chrome** 或 Chromium 浏览器（脚本需要调用本地浏览器）。
 
 ### 获取程序
-你可以直接从 [Releases](../../releases) 页面下载适用于你系统的预编译可执行文件，或者自行编译：
+
+#### 方式 1：通过 Homebrew 安装 (推荐 macOS / Linux)
+
+```bash
+brew tap SakagamiJun/tap
+brew install ff14checkin
+```
+
+#### 方式 2：下载预编译版本
+你可以直接从 [Releases](../../releases) 页面下载适用于你系统的预编译压缩包（tar.gz / zip），解压即可使用。
+
+#### 方式 3：自行源码编译
 
 ```bash
 git clone https://github.com/SakagamiJun/ff14checkin.git
 cd ff14checkin
-go build -o ff14checkin .
+make build
+# 产物位于 bin/ff14checkin
 ```
 
 ### 初始化与运行

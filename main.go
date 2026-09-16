@@ -23,6 +23,12 @@ import (
 	"github.com/chromedp/chromedp"
 )
 
+var (
+	version = "dev"
+	commit  = "none"
+	date    = "unknown"
+)
+
 const configFile = "config.json"
 
 func generateUUID() string {
@@ -452,6 +458,21 @@ func performRequest(req *http.Request, cfg *Config) bool {
 }
 
 func main() {
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "-v", "--version", "-version", "version":
+			fmt.Printf("ff14checkin %s (commit: %s, date: %s)\n", version, commit, date)
+			return
+		case "-h", "--help", "-help", "help":
+			fmt.Println("FF14 盛大自动签到工具 (ff14checkin)")
+			fmt.Println("\n用法:")
+			fmt.Println("  ff14checkin              运行签到任务")
+			fmt.Println("  ff14checkin --version    显示版本信息")
+			fmt.Println("  ff14checkin --help       显示帮助信息")
+			return
+		}
+	}
+
 	log.SetOutput(os.Stdout)
 	log.SetFlags(log.Ldate | log.Ltime)
 
